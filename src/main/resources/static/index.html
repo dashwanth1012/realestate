@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Due Diligence — Enterprise Property Intelligence</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Centralized Glassmorphism Design Tokens */
+        :root {
+            --bg-base: #060c18;
+            --glass-bg: rgba(15, 25, 45, 0.42);
+            --glass-bg-strong: rgba(15, 25, 45, 0.62);
+            --glass-border: rgba(255, 255, 255, 0.09);
+            --glass-border-hover: rgba(255, 255, 255, 0.18);
+            --glass-highlight: rgba(255, 255, 255, 0.07);
+            --glass-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+            --glass-blur: 24px;
+            
+            --accent-blue: #3b82f6;
+            --accent-blue-glow: rgba(59, 130, 246, 0.3);
+            --accent-emerald: #10b981;
+            --warning-amber: #f59e0b;
+            --danger-red: #ef4444;
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --code-bg: rgba(3, 7, 18, 0.75);
+            
+            --radius-xl: 20px;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Layered Atmospheric Background */
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+                linear-gradient(to bottom, rgba(6, 12, 24, 0.75), rgba(6, 12, 24, 0.92)),
+                url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Responsive reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Floating Translucent Glass Header Navigation */
+        header {
+            background: rgba(15, 25, 45, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 16px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border-hover);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #60a5fa;
+            box-shadow: 0 0 20px var(--accent-blue-glow);
+            transition: all 180ms ease;
+        }
+
+        .brand:hover .brand-icon {
+            border-color: var(--accent-blue);
+            transform: translateY(-1px);
+        }
+
+        .brand-text h1 {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-text p {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .server-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--accent-emerald);
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: var(--accent-emerald);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-emerald);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        /* App Layout Grid with Floating Depth Spacing */
+        .app-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr 420px;
+            gap: 28px;
+            padding: 28px 36px;
+            flex: 1;
+            max-width: 1840px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @media (max-width: 1400px) {
+            .app-layout {
+                grid-template-columns: 260px 1fr;
+            }
+            .inspector-panel {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .app-layout {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+        }
+
+        /* Glass Surface Base Class with Light Reflection Layer */
+        .glass-card, .sidebar, .tab-pane, .inspector-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+            position: relative;
+        }
+
+        /* Specular Light Reflection Overlay */
+        .glass-card::before, .sidebar::before, .tab-pane::before, .inspector-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 30%, transparent 60%);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* Floating Glass Navigation Sidebar */
+        .sidebar {
+            border-radius: var(--radius-xl);
+            padding: 22px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            height: fit-content;
+        }
+
+        .nav-section-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-muted);
+            padding: 12px 12px 6px 12px;
+            font-weight: 700;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 16px;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 180ms ease, border-color 180ms ease, transform 180ms ease, color 180ms ease;
+            border: 1px solid transparent;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateX(2px);
+        }
+
+        /* Floating Glass Pill Active Navigation State */
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.18);
+            color: #60a5fa;
+            border-color: rgba(59, 130, 246, 0.35);
+            font-weight: 600;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 0 20px rgba(59, 130, 246, 0.15);
+        }
+
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 18%;
+            height: 64%;
+            width: 3.5px;
+            background: var(--accent-blue);
+            border-radius: 0 4px 4px 0;
+            box-shadow: 0 0 10px var(--accent-blue);
+        }
+
+        .lucide-icon {
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .spin {
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Workspace & Glass Content Panels */
+        .workspace {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .tab-pane {
+            display: none;
+            border-radius: var(--radius-xl);
+            padding: 32px;
+        }
+
+        .tab-pane.active {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            animation: fadeIn 220ms ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pane-header {
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 18px;
+        }
+
+        .pane-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .pane-header p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        /* Split Registration Hero Section */
+        .registration-split {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 28px;
+        }
+
+        @media (max-width: 1100px) {
+            .registration-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(15, 25, 45, 0.6), rgba(6, 12, 24, 0.85)),
+                        url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(6, 12, 24, 0.35), rgba(6, 12, 24, 0.92));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 14px;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.3;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .hero-desc {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .hero-badges {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .hero-badge-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Form Controls & Glass Inputs */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding-right: 42px;
+            padding-left: 38px;
+        }
+
+        .input-icon-left {
+            position: absolute;
+            left: 12px;
+            color: var(--text-muted);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper .toggle-password {
+            position: absolute;
+            right: 8px;
+            background: none;
+            border: none;
+            padding: 6px;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            transition: all 180ms ease;
+        }
+
+        .input-wrapper .toggle-password:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Glass Input Fields */
+        input, select, textarea {
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            padding: 11px 14px;
+            color: var(--text-primary);
+            font-size: 13.5px;
+            outline: none;
+            transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        input:hover, select:hover, textarea:hover {
+            background: rgba(255, 255, 255, 0.055);
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(59, 130, 246, 0.65);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* Password Strength Meter */
+        .password-strength-wrap {
+            margin-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .strength-bar-bg {
+            height: 4px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .strength-bar-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 250ms ease;
+            border-radius: 2px;
+        }
+
+        .strength-text {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        button {
+            padding: 11px 20px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), #2563eb);
+            color: white;
+            box-shadow: 0 4px 16px var(--accent-blue-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px var(--accent-blue-glow);
+            background: linear-gradient(135deg, #60a5fa, #2563eb);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(12px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--glass-border-hover);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning-amber), #d97706);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger-red), #dc2626);
+            color: white;
+        }
+
+        /* Glass Action Chips */
+        .presets {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .preset-chip {
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(12px);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 180ms ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .preset-chip:hover {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .preset-chip.chip-forbidden {
+            color: #f87171;
+            border-color: rgba(239, 68, 68, 0.3);
+            background: rgba(239, 68, 68, 0.04);
+        }
+
+        .preset-chip.chip-forbidden:hover {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+
+        /* Role Selector Glass Cards */
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .role-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 180ms ease;
+        }
+
+        .role-card:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .role-card.selected {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.15);
+            box-shadow: 0 0 16px var(--accent-blue-glow);
+        }
+
+        .role-card.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            border-color: rgba(239, 68, 68, 0.3);
+            background: rgba(239, 68, 68, 0.04);
+        }
+
+        .role-card.disabled:hover {
+            transform: none;
+        }
+
+        .role-card .role-title {
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .role-card .role-desc {
+            font-size: 10.5px;
+            color: var(--text-muted);
+        }
+
+        /* Glass API Inspector Panel */
+        .inspector-panel {
+            border-radius: var(--radius-xl);
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 120px);
+            position: sticky;
+            top: 90px;
+            overflow: hidden;
+            background: rgba(10, 20, 35, 0.40);
+        }
+
+        .inspector-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(6, 12, 24, 0.6);
+        }
+
+        .inspector-title {
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+        }
+
+        .console-body {
+            padding: 16px;
+            overflow-y: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 11.5px;
+        }
+
+        .console-block {
+            background: var(--code-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .console-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .http-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .badge-200, .badge-201 { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .badge-400, .badge-401, .badge-403, .badge-409 { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+        .badge-429 { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+
+        pre {
+            white-space: pre-wrap;
+            word-break: break-all;
+            color: #cbd5e1;
+        }
+
+        /* Token Info Card */
+        .token-card {
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            backdrop-filter: blur(12px);
+        }
+
+        .token-card-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #60a5fa;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        th {
+            background: rgba(6, 12, 24, 0.6);
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 10.5px;
+            letter-spacing: 0.8px;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge-role {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(59, 130, 246, 0.15);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-ACTIVE { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .status-PENDING_VERIFICATION { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .status-SUSPENDED, .status-LOCKED { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        /* Toast Container */
+        #toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .toast {
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            background: rgba(15, 25, 45, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: white;
+            border: 1px solid var(--glass-border);
+            border-left: 4px solid var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13.5px;
+            animation: slideIn 220ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .toast.success { border-left-color: var(--accent-emerald); }
+        .toast.error { border-left-color: var(--danger-red); }
+        .toast.warning { border-left-color: var(--warning-amber); }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Translucent Glass Header Navigation -->
+    <header>
+        <a class="brand" href="#">
+            <div class="brand-icon" id="header-brand-icon"></div>
+            <div class="brand-text">
+                <h1>REAL ESTATE DUE DILIGENCE</h1>
+                <p>Enterprise Property Intelligence Platform</p>
+            </div>
+        </a>
+        <div class="server-status">
+            <div class="status-dot"></div>
+            Backend Server Live on http://localhost:8080
+        </div>
+    </header>
+
+    <!-- App Layout Grid with Depth Spacing -->
+    <div class="app-layout">
+        
+        <!-- Floating Glass Navigation Sidebar -->
+        <div class="sidebar">
+            <div class="nav-section-label">AUTHENTICATION</div>
+            <div class="nav-item active" onclick="switchTab('register', this)">
+                <span id="nav-icon-register"></span>
+                User Registration
+            </div>
+            <div class="nav-item" onclick="switchTab('verify', this)">
+                <span id="nav-icon-verify"></span>
+                Email Verification
+            </div>
+            <div class="nav-item" onclick="switchTab('login', this)">
+                <span id="nav-icon-login"></span>
+                Login & Session
+            </div>
+
+            <div class="nav-section-label">USER ACCOUNT</div>
+            <div class="nav-item" onclick="switchTab('profile', this)">
+                <span id="nav-icon-profile"></span>
+                My Profile
+            </div>
+            <div class="nav-item" onclick="switchTab('password', this)">
+                <span id="nav-icon-password"></span>
+                Security
+            </div>
+
+            <div class="nav-section-label">ADMINISTRATION</div>
+            <div class="nav-item" onclick="switchTab('admin', this)">
+                <span id="nav-icon-admin"></span>
+                User Management
+            </div>
+            <div class="nav-item" onclick="switchTab('audit', this)">
+                <span id="nav-icon-audit"></span>
+                Audit Intelligence
+            </div>
+        </div>
+
+        <!-- Main Workspace Pane -->
+        <div class="workspace">
+
+            <!-- 1. Registration Tab Panel -->
+            <div id="tab-register" class="tab-pane active">
+                <div class="pane-header">
+                    <h2>
+                        <span id="pane-icon-register"></span>
+                        User Onboarding & Registration
+                    </h2>
+                    <p>Public self-registration workflow. Role whitelist enforced by backend; ADMINISTRATOR self-registration is strictly forbidden.</p>
+                </div>
+                
+                <div class="registration-split">
+                    <!-- Left Hero Banner -->
+                    <div class="hero-banner">
+                        <div class="hero-content">
+                            <div class="hero-tag">PROPERTY INTELLIGENCE</div>
+                            <div class="hero-title">FOR CONFIDENT DECISIONS</div>
+                            <div class="hero-desc">Verify ownership, assess market risk, and inspect legal compliance with enterprise due diligence tools.</div>
+                        </div>
+
+                        <div class="hero-badges">
+                            <div class="hero-badge-item">
+                                <span id="hero-icon-check1"></span>
+                                <span>Institutional Grade Security</span>
+                            </div>
+                            <div class="hero-badge-item">
+                                <span id="hero-icon-check2"></span>
+                                <span>Automated Audit Logging</span>
+                            </div>
+                            <div class="hero-badge-item">
+                                <span id="hero-icon-check3"></span>
+                                <span>JWT & Refresh Token Rotation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Form Card -->
+                    <div>
+                        <div class="presets">
+                            <span class="preset-chip" onclick="fillRegister('BUYER')">
+                                <span id="chip-icon-buyer"></span> Quick Buyer
+                            </span>
+                            <span class="preset-chip" onclick="fillRegister('REAL_ESTATE_AGENT')">
+                                <span id="chip-icon-agent"></span> Quick Agent
+                            </span>
+                            <span class="preset-chip" onclick="fillRegister('LEGAL_REVIEWER')">
+                                <span id="chip-icon-legal"></span> Quick Legal
+                            </span>
+                            <span class="preset-chip" onclick="fillRegister('FINANCIAL_INSTITUTION')">
+                                <span id="chip-icon-financial"></span> Quick Financial
+                            </span>
+                            <span class="preset-chip chip-forbidden" onclick="fillRegister('ADMINISTRATOR')">
+                                <span id="chip-icon-admin"></span> Test Admin Access
+                            </span>
+                        </div>
+
+                        <form id="form-register" onsubmit="handleRegister(event)">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon-left" id="input-icon-user"></span>
+                                        <input type="text" id="reg-firstName" required placeholder="John">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon-left" id="input-icon-user2"></span>
+                                        <input type="text" id="reg-lastName" required placeholder="Doe">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon-left" id="input-icon-email"></span>
+                                        <input type="email" id="reg-email" required placeholder="john.doe@example.com">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon-left" id="input-icon-phone"></span>
+                                        <input type="text" id="reg-phoneNumber" placeholder="+19876543210">
+                                    </div>
+                                </div>
+
+                                <!-- Password Field with Strength Indicator -->
+                                <div class="form-group">
+                                    <label>Password</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon-left" id="input-icon-lock1"></span>
+                                        <input type="password" id="reg-password" required value="StrongPassword@123" oninput="updatePasswordStrength(this.value)">
+                                        <button type="button" class="toggle-password" aria-label="Toggle password visibility" onclick="togglePasswordVisibility('reg-password', this)">
+                                            <span class="icon-eye"></span>
+                                        </button>
+                                    </div>
+                                    <div class="password-strength-wrap">
+                                        <div class="strength-bar-bg"><div id="strength-bar" class="strength-bar-fill"></div></div>
+                                        <div id="strength-text" class="strength-text">Password Strength: Medium</div>
+                                    </div>
+                                </div>
+
+                                <!-- Confirm Password Field -->
+                                <div class="form-group">
+                                    <label>Confirm Password</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon-left" id="input-icon-lock2"></span>
+                                        <input type="password" id="reg-confirmPassword" required value="StrongPassword@123">
+                                        <button type="button" class="toggle-password" aria-label="Toggle confirm password visibility" onclick="togglePasswordVisibility('reg-confirmPassword', this)">
+                                            <span class="icon-eye"></span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Role Selector Glass Cards Grid -->
+                                <div class="form-group full-width">
+                                    <label>Assigned Platform Role</label>
+                                    <div class="role-grid">
+                                        <div class="role-card selected" onclick="selectRole('BUYER', this)">
+                                            <span id="role-icon-buyer"></span>
+                                            <div>
+                                                <div class="role-title">BUYER</div>
+                                                <div class="role-desc">Search & due diligence</div>
+                                            </div>
+                                        </div>
+                                        <div class="role-card" onclick="selectRole('REAL_ESTATE_AGENT', this)">
+                                            <span id="role-icon-agent"></span>
+                                            <div>
+                                                <div class="role-title">REAL_ESTATE_AGENT</div>
+                                                <div class="role-desc">Property inspection</div>
+                                            </div>
+                                        </div>
+                                        <div class="role-card" onclick="selectRole('LEGAL_REVIEWER', this)">
+                                            <span id="role-icon-legal"></span>
+                                            <div>
+                                                <div class="role-title">LEGAL_REVIEWER</div>
+                                                <div class="role-desc">Legal compliance</div>
+                                            </div>
+                                        </div>
+                                        <div class="role-card" onclick="selectRole('FINANCIAL_INSTITUTION', this)">
+                                            <span id="role-icon-financial"></span>
+                                            <div>
+                                                <div class="role-title">FINANCIAL_INSTITUTION</div>
+                                                <div class="role-desc">Risk evaluation</div>
+                                            </div>
+                                        </div>
+                                        <div class="role-card disabled" onclick="selectRole('ADMINISTRATOR', this)">
+                                            <span id="role-icon-admin"></span>
+                                            <div>
+                                                <div class="role-title" style="color:#f87171">ADMINISTRATOR</div>
+                                                <div class="role-desc" style="color:#fca5a5">Restricted role</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" id="reg-role" value="BUYER">
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label>Organization Name</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon-left" id="input-icon-org"></span>
+                                        <input type="text" id="reg-organizationName" placeholder="Acme Real Estate Corp">
+                                    </div>
+                                </div>
+                                <div class="form-group full-width" style="flex-direction:row; align-items:center; gap:8px;">
+                                    <input type="checkbox" id="reg-acceptTerms" checked required style="width:auto;">
+                                    <label for="reg-acceptTerms">I accept the Terms & Conditions and Due Diligence Policy</label>
+                                </div>
+                            </div>
+                            <div class="btn-group">
+                                <button type="submit" class="btn-primary" id="btn-register-submit">
+                                    <span>Create Account</span>
+                                    <span id="btn-icon-register"></span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Email Verification Tab -->
+            <div id="tab-verify" class="tab-pane">
+                <div class="pane-header">
+                    <h2>
+                        <span id="pane-icon-verify"></span>
+                        Email Verification Workflow
+                    </h2>
+                    <p>Accounts created via public registration require email confirmation before authentication is granted.</p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Verification Token String</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon-left" id="input-icon-token"></span>
+                            <input type="text" id="verify-token" placeholder="Enter verification token hash">
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-primary" id="btn-verify-submit" onclick="handleVerifyEmail()">
+                        <span>Verify Token & Activate Account</span>
+                        <span id="btn-icon-verify"></span>
+                    </button>
+                </div>
+
+                <hr style="border:0; border-top:1px solid var(--glass-border); margin:20px 0;">
+
+                <h3 style="font-size:15px; font-weight:700; display:flex; align-items:center; gap:8px;">
+                    <span id="resend-header-icon"></span> Resend Verification Link
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Email Address</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon-left" id="input-icon-resend-email"></span>
+                            <input type="email" id="resend-email" placeholder="john.doe@example.com">
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-secondary" id="btn-resend-submit" onclick="handleResendVerification()">
+                        <span>Resend Verification Link</span>
+                        <span id="btn-icon-resend"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. Login Tab -->
+            <div id="tab-login" class="tab-pane">
+                <div class="pane-header">
+                    <h2>
+                        <span id="pane-icon-login"></span>
+                        User Login & Token Management
+                    </h2>
+                    <p>Authenticates user credentials, enforces lockout policies (5 failed attempts), and issues Access & Refresh tokens.</p>
+                </div>
+
+                <form id="form-login" onsubmit="handleLogin(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon-left" id="input-icon-login-email"></span>
+                                <input type="email" id="login-email" required placeholder="john.doe@example.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon-left" id="input-icon-login-pass"></span>
+                                <input type="password" id="login-password" required value="StrongPassword@123">
+                                <button type="button" class="toggle-password" aria-label="Toggle password visibility" onclick="togglePasswordVisibility('login-password', this)">
+                                    <span class="icon-eye"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn-primary" id="btn-login-submit">
+                            <span>Log In</span>
+                            <span id="btn-icon-login"></span>
+                        </button>
+                        <button type="button" class="btn-warning" onclick="simulateFailedLogin()">
+                            <span id="btn-icon-lockout"></span>
+                            Test 5 Failed Logins (Lockout)
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Active Session Card -->
+                <div id="active-session-box" style="display:none;" class="token-card">
+                    <div class="token-card-title">
+                        <span>ACTIVE SESSION (Bearer Authentication)</span>
+                        <span id="session-user-role" class="badge-role">BUYER</span>
+                    </div>
+                    <p style="font-size:12px; color:var(--text-secondary);">Access Token Subject (UUID): <span id="session-user-id" style="color:white; font-weight:700;">-</span></p>
+                    <div class="btn-group" style="margin-top:8px;">
+                        <button class="btn-secondary" onclick="handleRefreshToken()">
+                            <span id="btn-icon-refresh"></span> Refresh Access Token
+                        </button>
+                        <button class="btn-danger" onclick="handleLogout()">
+                            <span id="btn-icon-logout"></span> Logout Session
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Profile Tab -->
+            <div id="tab-profile" class="tab-pane">
+                <div class="pane-header">
+                    <h2>
+                        <span id="pane-icon-profile"></span>
+                        Current User Profile (/users/me)
+                    </h2>
+                    <p>Retrieve and update profile information for the authenticated user session.</p>
+                </div>
+
+                <form id="form-profile" onsubmit="handleUpdateProfile(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="prof-firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="prof-lastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="text" id="prof-phoneNumber">
+                        </div>
+                        <div class="form-group">
+                            <label>Organization Name</label>
+                            <input type="text" id="prof-organizationName">
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" onclick="fetchProfile()">
+                            <span id="btn-icon-fetch"></span> Fetch /me Profile
+                        </button>
+                        <button type="submit" class="btn-primary" id="btn-profile-submit">
+                            <span>Save Profile Updates</span>
+                            <span id="btn-icon-save"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 5. Password Tab -->
+            <div id="tab-password" class="tab-pane">
+                <div class="pane-header">
+                    <h2>
+                        <span id="pane-icon-password"></span>
+                        Password Management & Recovery
+                    </h2>
+                    <p>Change authenticated password or initiate token-based password recovery.</p>
+                </div>
+
+                <h3 style="font-size:15px; font-weight:700; display:flex; align-items:center; gap:8px;">
+                    <span id="chg-pass-header-icon"></span> Change Current Password
+                </h3>
+                <form id="form-change-pass" onsubmit="handleChangePassword(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="chg-currentPassword" required>
+                                <button type="button" class="toggle-password" aria-label="Toggle password visibility" onclick="togglePasswordVisibility('chg-currentPassword', this)">
+                                    <span class="icon-eye"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="chg-newPassword" required>
+                                <button type="button" class="toggle-password" aria-label="Toggle new password visibility" onclick="togglePasswordVisibility('chg-newPassword', this)">
+                                    <span class="icon-eye"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Confirm New Password</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="chg-confirmNewPassword" required>
+                                <button type="button" class="toggle-password" aria-label="Toggle confirm new password visibility" onclick="togglePasswordVisibility('chg-confirmNewPassword', this)">
+                                    <span class="icon-eye"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn-primary" id="btn-chgpass-submit">
+                            <span>Change Password</span>
+                            <span id="btn-icon-chgpass"></span>
+                        </button>
+                    </div>
+                </form>
+
+                <hr style="border:0; border-top:1px solid var(--glass-border); margin:20px 0;">
+
+                <h3 style="font-size:15px; font-weight:700; display:flex; align-items:center; gap:8px;">
+                    <span id="forgot-pass-header-icon"></span> Forgot Password (Enumeration Safe)
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Email Address</label>
+                        <input type="email" id="forgot-email" placeholder="john.doe@example.com">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-secondary" onclick="handleForgotPassword()">
+                        <span>Request Reset Token</span>
+                        <span id="btn-icon-forgot"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6. Admin Control Tab -->
+            <div id="tab-admin" class="tab-pane">
+                <div class="pane-header">
+                    <h2>
+                        <span id="pane-icon-admin"></span>
+                        Administrator User Control
+                    </h2>
+                    <p>Restricted to users with ADMINISTRATOR role. Search, filter, change status, and assign roles.</p>
+                </div>
+
+                <div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="form-group">
+                        <label>Search (Email / Name)</label>
+                        <input type="text" id="admin-search" placeholder="Type to search...">
+                    </div>
+                    <div class="form-group">
+                        <label>Filter Role</label>
+                        <select id="admin-filter-role">
+                            <option value="">All Roles</option>
+                            <option value="BUYER">BUYER</option>
+                            <option value="REAL_ESTATE_AGENT">REAL_ESTATE_AGENT</option>
+                            <option value="LEGAL_REVIEWER">LEGAL_REVIEWER</option>
+                            <option value="FINANCIAL_INSTITUTION">FINANCIAL_INSTITUTION</option>
+                            <option value="ADMINISTRATOR">ADMINISTRATOR</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Filter Status</label>
+                        <select id="admin-filter-status">
+                            <option value="">All Statuses</option>
+                            <option value="ACTIVE">ACTIVE</option>
+                            <option value="PENDING_VERIFICATION">PENDING_VERIFICATION</option>
+                            <option value="SUSPENDED">SUSPENDED</option>
+                            <option value="LOCKED">LOCKED</option>
+                            <option value="INACTIVE">INACTIVE</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-primary" id="btn-admin-submit" onclick="loadAdminUsers()">
+                        <span>Execute User Query</span>
+                        <span id="btn-icon-search"></span>
+                    </button>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name & Email</th>
+                                <th>Role</th>
+                                <th>Account Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-user-rows">
+                            <tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Click "Execute User Query" to load users.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 7. Audit Stream Tab -->
+            <div id="tab-audit" class="tab-pane">
+                <div class="pane-header">
+                    <h2>
+                        <span id="pane-icon-audit"></span>
+                        Security & Audit Intelligence
+                    </h2>
+                    <p>Differentiates BUSINESS audit logs from SECURITY event logs with UTC timestamps and IP metadata.</p>
+                </div>
+                <div id="audit-list" style="display:flex; flex-direction:column; gap:10px;">
+                    <p style="color:var(--text-muted); font-size:13px;">No recent audit logs displayed.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Glass API Inspector Panel -->
+        <div class="inspector-panel">
+            <div class="inspector-header">
+                <div class="inspector-title">
+                    <span id="console-header-icon"></span> Live API Inspector
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span id="api-status-indicator" style="font-size:11px; font-weight:700; color:var(--accent-emerald); display:flex; align-items:center; gap:4px;">
+                        <span style="width:6px; height:6px; background:var(--accent-emerald); border-radius:50%;"></span> READY
+                    </span>
+                    <button class="btn-secondary" style="padding:4px 10px; font-size:11px;" onclick="clearConsole()">Clear</button>
+                </div>
+            </div>
+            <div class="console-body" id="console-body">
+                <div style="color:var(--text-muted); font-style:italic;">Ready to record live HTTP API requests and responses...</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- Centralized Lucide Icon Engine Script -->
+    <script>
+        // Centralized Lucide Icon Dictionary
+        const LucideIcons = {
+            building2: `<svg class="lucide-icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>`,
+            userPlus: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>`,
+            mailCheck: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="m16 19 2 2 4-4"/></svg>`,
+            keyRound: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>`,
+            userRound: `<svg class="lucide-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>`,
+            lockKeyhole: `<svg class="lucide-icon" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>`,
+            shieldCheck: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>`,
+            activity: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+            briefcaseBusiness: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>`,
+            scale: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h18"/></svg>`,
+            landmark: `<svg class="lucide-icon" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7 12 2"/><line x1="2" x2="22" y1="18" y2="18"/></svg>`,
+            shieldAlert: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>`,
+            eye: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+            eyeOff: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`,
+            loaderCircle: `<svg class="lucide-icon spin" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`,
+            checkCircle2: `<svg class="lucide-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`,
+            circleX: `<svg class="lucide-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>`,
+            triangleAlert: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>`,
+            info: `<svg class="lucide-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></svg>`,
+            arrowRight: `<svg class="lucide-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
+            mail: `<svg class="lucide-icon" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+            phone: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+            building: `<svg class="lucide-icon" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>`,
+            refreshCw: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>`,
+            logOut: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>`,
+            search: `<svg class="lucide-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>`,
+            save: `<svg class="lucide-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>`
+        };
+
+        function getIcon(name, size = 18, color = 'currentColor') {
+            const svgStr = LucideIcons[name] || LucideIcons['info'];
+            return svgStr.replace('class="lucide-icon', `style="width:${size}px; height:${size}px; color:${color};" class="lucide-icon`);
+        }
+
+        function renderStaticIcons() {
+            document.getElementById('header-brand-icon').innerHTML = getIcon('building2', 26, '#ffffff');
+            
+            // Sidebar Nav Icons
+            document.getElementById('nav-icon-register').innerHTML = getIcon('userPlus', 20);
+            document.getElementById('nav-icon-verify').innerHTML = getIcon('mailCheck', 20);
+            document.getElementById('nav-icon-login').innerHTML = getIcon('keyRound', 20);
+            document.getElementById('nav-icon-profile').innerHTML = getIcon('userRound', 20);
+            document.getElementById('nav-icon-password').innerHTML = getIcon('lockKeyhole', 20);
+            document.getElementById('nav-icon-admin').innerHTML = getIcon('shieldCheck', 20);
+            document.getElementById('nav-icon-audit').innerHTML = getIcon('activity', 20);
+
+            // Pane Header Icons
+            document.getElementById('pane-icon-register').innerHTML = getIcon('userPlus', 24, 'var(--accent-blue)');
+            document.getElementById('pane-icon-verify').innerHTML = getIcon('mailCheck', 24, 'var(--accent-emerald)');
+            document.getElementById('pane-icon-login').innerHTML = getIcon('keyRound', 24, 'var(--accent-blue)');
+            document.getElementById('pane-icon-profile').innerHTML = getIcon('userRound', 24, 'var(--accent-blue)');
+            document.getElementById('pane-icon-password').innerHTML = getIcon('lockKeyhole', 24, 'var(--accent-blue)');
+            document.getElementById('pane-icon-admin').innerHTML = getIcon('shieldCheck', 24, 'var(--accent-blue)');
+            document.getElementById('pane-icon-audit').innerHTML = getIcon('activity', 24, 'var(--accent-emerald)');
+
+            // Hero Badges
+            document.getElementById('hero-icon-check1').innerHTML = getIcon('shieldCheck', 16, '#60a5fa');
+            document.getElementById('hero-icon-check2').innerHTML = getIcon('activity', 16, '#34d399');
+            document.getElementById('hero-icon-check3').innerHTML = getIcon('keyRound', 16, '#fbbf24');
+
+            // Form Input Icons
+            document.getElementById('input-icon-user').innerHTML = getIcon('userRound', 16);
+            document.getElementById('input-icon-user2').innerHTML = getIcon('userRound', 16);
+            document.getElementById('input-icon-email').innerHTML = getIcon('mail', 16);
+            document.getElementById('input-icon-phone').innerHTML = getIcon('phone', 16);
+            document.getElementById('input-icon-lock1').innerHTML = getIcon('lockKeyhole', 16);
+            document.getElementById('input-icon-lock2').innerHTML = getIcon('lockKeyhole', 16);
+            document.getElementById('input-icon-org').innerHTML = getIcon('building', 16);
+            document.getElementById('input-icon-token').innerHTML = getIcon('keyRound', 16);
+            document.getElementById('input-icon-resend-email').innerHTML = getIcon('mail', 16);
+            document.getElementById('input-icon-login-email').innerHTML = getIcon('mail', 16);
+            document.getElementById('input-icon-login-pass').innerHTML = getIcon('lockKeyhole', 16);
+
+            // Preset Chip Icons
+            document.getElementById('chip-icon-buyer').innerHTML = getIcon('userRound', 14);
+            document.getElementById('chip-icon-agent').innerHTML = getIcon('briefcaseBusiness', 14);
+            document.getElementById('chip-icon-legal').innerHTML = getIcon('scale', 14);
+            document.getElementById('chip-icon-financial').innerHTML = getIcon('landmark', 14);
+            document.getElementById('chip-icon-admin').innerHTML = getIcon('shieldAlert', 14);
+
+            // Role Selector Card Icons
+            document.getElementById('role-icon-buyer').innerHTML = getIcon('userRound', 20, 'var(--accent-blue)');
+            document.getElementById('role-icon-agent').innerHTML = getIcon('briefcaseBusiness', 20, 'var(--accent-blue)');
+            document.getElementById('role-icon-legal').innerHTML = getIcon('scale', 20, 'var(--accent-blue)');
+            document.getElementById('role-icon-financial').innerHTML = getIcon('landmark', 20, 'var(--accent-blue)');
+            document.getElementById('role-icon-admin').innerHTML = getIcon('shieldAlert', 20, '#f87171');
+
+            // Button Icons
+            document.getElementById('btn-icon-register').innerHTML = getIcon('arrowRight', 16);
+            document.getElementById('btn-icon-verify').innerHTML = getIcon('checkCircle2', 16);
+            document.getElementById('resend-header-icon').innerHTML = getIcon('mailCheck', 18);
+            document.getElementById('btn-icon-resend').innerHTML = getIcon('mailCheck', 16);
+            document.getElementById('btn-icon-login').innerHTML = getIcon('keyRound', 16);
+            document.getElementById('btn-icon-lockout').innerHTML = getIcon('shieldAlert', 16);
+            document.getElementById('btn-icon-refresh').innerHTML = getIcon('refreshCw', 16);
+            document.getElementById('btn-icon-logout').innerHTML = getIcon('logOut', 16);
+            document.getElementById('btn-icon-fetch').innerHTML = getIcon('userRound', 16);
+            document.getElementById('btn-icon-save').innerHTML = getIcon('save', 16);
+            document.getElementById('chg-pass-header-icon').innerHTML = getIcon('lockKeyhole', 18);
+            document.getElementById('btn-icon-chgpass').innerHTML = getIcon('lockKeyhole', 16);
+            document.getElementById('forgot-pass-header-icon').innerHTML = getIcon('mailCheck', 18);
+            document.getElementById('btn-icon-forgot').innerHTML = getIcon('arrowRight', 16);
+            document.getElementById('btn-icon-search').innerHTML = getIcon('search', 16);
+            document.getElementById('console-header-icon').innerHTML = getIcon('activity', 18, 'var(--accent-blue)');
+
+            // Eye icons
+            document.querySelectorAll('.icon-eye').forEach(el => el.innerHTML = getIcon('eye', 18));
+
+            updatePasswordStrength('StrongPassword@123');
+        }
+
+        window.addEventListener('DOMContentLoaded', renderStaticIcons);
+
+        function updatePasswordStrength(val) {
+            const bar = document.getElementById('strength-bar');
+            const txt = document.getElementById('strength-text');
+            if (!bar || !txt) return;
+
+            let score = 0;
+            if (val.length >= 8) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[a-z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+
+            if (score <= 2) {
+                bar.style.width = '33%';
+                bar.style.backgroundColor = 'var(--danger-red)';
+                txt.innerText = 'Password Strength: Weak';
+                txt.style.color = 'var(--danger-red)';
+            } else if (score <= 4) {
+                bar.style.width = '66%';
+                bar.style.backgroundColor = 'var(--warning-amber)';
+                txt.innerText = 'Password Strength: Medium';
+                txt.style.color = 'var(--warning-amber)';
+            } else {
+                bar.style.width = '100%';
+                bar.style.backgroundColor = 'var(--accent-emerald)';
+                txt.innerText = 'Password Strength: Strong';
+                txt.style.color = 'var(--accent-emerald)';
+            }
+        }
+
+        const API_BASE = '/api/v1';
+        let currentAccessToken = null;
+        let currentRefreshToken = null;
+
+        function switchTab(tabId, el) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+            
+            el.classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            if (tabId === 'admin') {
+                loadAdminUsers();
+            }
+        }
+
+        function togglePasswordVisibility(fieldId, btn) {
+            const input = document.getElementById(fieldId);
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            btn.querySelector('.icon-eye').innerHTML = getIcon(isPassword ? 'eyeOff' : 'eye', 18);
+            btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        }
+
+        function selectRole(role, cardEl) {
+            if (role === 'ADMINISTRATOR') {
+                showToast('Self-registration as ADMINISTRATOR is strictly forbidden', 'error');
+                return;
+            }
+            document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+            cardEl.classList.add('selected');
+            document.getElementById('reg-role').value = role;
+        }
+
+        function setApiStatus(statusText, isRequesting = false) {
+            const el = document.getElementById('api-status-indicator');
+            if (!el) return;
+            if (isRequesting) {
+                el.innerHTML = `${getIcon('loaderCircle', 12)} REQUESTING`;
+                el.style.color = 'var(--warning-amber)';
+            } else {
+                el.innerHTML = `<span style="width:6px; height:6px; background:var(--accent-emerald); border-radius:50%;"></span> ${statusText}`;
+                el.style.color = 'var(--accent-emerald)';
+            }
+        }
+
+        function setButtonLoading(btnId, iconId, loading, originalIcon = 'arrowRight') {
+            const btn = document.getElementById(btnId);
+            const iconSpan = document.getElementById(iconId);
+            if (!btn || !iconSpan) return;
+
+            if (loading) {
+                btn.disabled = true;
+                iconSpan.innerHTML = getIcon('loaderCircle', 16);
+                setApiStatus('REQUESTING', true);
+            } else {
+                btn.disabled = false;
+                iconSpan.innerHTML = getIcon(originalIcon, 16);
+                setApiStatus('READY', false);
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            let iconName = 'checkCircle2';
+            if (type === 'error') iconName = 'circleX';
+            if (type === 'warning') iconName = 'triangleAlert';
+
+            toast.innerHTML = `<span>${getIcon(iconName, 18)}</span> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        function logConsole(method, url, status, reqData, respData) {
+            const consoleBody = document.getElementById('console-body');
+            const block = document.createElement('div');
+            block.className = 'console-block';
+            
+            const badgeClass = status >= 200 && status < 300 ? 'badge-200' : (status === 429 ? 'badge-429' : 'badge-400');
+            
+            block.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span><strong style="color:#60a5fa">${method}</strong> ${url}</span>
+                    <span class="http-badge ${badgeClass}">${status}</span>
+                </div>
+                ${reqData ? `<div class="console-label">Request Payload:</div><pre>${JSON.stringify(reqData, null, 2)}</pre>` : ''}
+                <div class="console-label">Response Data:</div>
+                <pre>${JSON.stringify(respData, null, 2)}</pre>
+            `;
+            
+            consoleBody.prepend(block);
+        }
+
+        function clearConsole() {
+            document.getElementById('console-body').innerHTML = '<div style="color:var(--text-muted); font-style:italic;">Console cleared. Ready for next request...</div>';
+        }
+
+        async function apiCall(endpoint, method = 'GET', body = null, useAuth = false) {
+            const headers = { 'Content-Type': 'application/json' };
+            if (useAuth && currentAccessToken) {
+                headers['Authorization'] = `Bearer ${currentAccessToken}`;
+            }
+
+            try {
+                const response = await fetch(API_BASE + endpoint, {
+                    method: method,
+                    headers: headers,
+                    body: body ? JSON.stringify(body) : null
+                });
+
+                let respData;
+                const contentType = response.headers.get("content-type");
+                if (contentType && contentType.includes("application/json")) {
+                    respData = await response.json();
+                } else {
+                    respData = { message: await response.text() };
+                }
+
+                logConsole(method, endpoint, response.status, body, respData);
+
+                if (!response.ok) {
+                    throw new Error(respData.message || respData.error || 'Request failed');
+                }
+                return respData;
+            } catch (err) {
+                showToast(err.message, 'error');
+                throw err;
+            }
+        }
+
+        // Preset fill helpers
+        function fillRegister(role) {
+            document.getElementById('reg-firstName').value = role.split('_')[0].toLowerCase().replace(/^\w/, c => c.toUpperCase());
+            document.getElementById('reg-lastName').value = 'User';
+            document.getElementById('reg-email').value = `${role.toLowerCase()}@realestate.com`;
+            
+            const cards = document.querySelectorAll('.role-card');
+            cards.forEach(card => {
+                if (card.onclick.toString().includes(role)) {
+                    selectRole(role, card);
+                }
+            });
+
+            document.getElementById('reg-organizationName').value = role === 'BUYER' ? 'Apex Capital' : 'Prime Real Estate Group';
+        }
+
+        // Register Handler
+        async function handleRegister(e) {
+            e.preventDefault();
+            setButtonLoading('btn-register-submit', 'btn-icon-register', true);
+
+            const body = {
+                firstName: document.getElementById('reg-firstName').value,
+                lastName: document.getElementById('reg-lastName').value,
+                email: document.getElementById('reg-email').value,
+                phoneNumber: document.getElementById('reg-phoneNumber').value,
+                password: document.getElementById('reg-password').value,
+                confirmPassword: document.getElementById('reg-confirmPassword').value,
+                role: document.getElementById('reg-role').value,
+                organizationName: document.getElementById('reg-organizationName').value,
+                acceptTerms: document.getElementById('reg-acceptTerms').checked
+            };
+
+            try {
+                const data = await apiCall('/auth/register', 'POST', body);
+                showToast('Account created successfully! Status: PENDING_VERIFICATION');
+                document.getElementById('login-email').value = body.email;
+                document.getElementById('resend-email').value = body.email;
+            } catch (err) {
+            } finally {
+                setButtonLoading('btn-register-submit', 'btn-icon-register', false, 'arrowRight');
+            }
+        }
+
+        // Verify Email Handler
+        async function handleVerifyEmail() {
+            const token = document.getElementById('verify-token').value;
+            if (!token) return showToast('Please enter a verification token', 'warning');
+
+            setButtonLoading('btn-verify-submit', 'btn-icon-verify', true);
+            try {
+                const data = await apiCall('/auth/verify-email', 'POST', { token: token });
+                showToast('Email verified! Account is now ACTIVE. You may log in.');
+            } catch (err) {
+            } finally {
+                setButtonLoading('btn-verify-submit', 'btn-icon-verify', false, 'checkCircle2');
+            }
+        }
+
+        async function handleResendVerification() {
+            const email = document.getElementById('resend-email').value;
+            if (!email) return showToast('Please enter email address', 'warning');
+
+            setButtonLoading('btn-resend-submit', 'btn-icon-resend', true);
+            try {
+                const data = await apiCall('/auth/resend-verification', 'POST', { email: email });
+                showToast(data.message);
+            } catch (err) {
+            } finally {
+                setButtonLoading('btn-resend-submit', 'btn-icon-resend', false, 'mailCheck');
+            }
+        }
+
+        // Login Handler
+        async function handleLogin(e) {
+            e.preventDefault();
+            setButtonLoading('btn-login-submit', 'btn-icon-login', true);
+
+            const body = {
+                email: document.getElementById('login-email').value,
+                password: document.getElementById('login-password').value
+            };
+
+            try {
+                const data = await apiCall('/auth/login', 'POST', body);
+                currentAccessToken = data.accessToken;
+                currentRefreshToken = data.refreshToken;
+
+                showToast('Logged in successfully!');
+                document.getElementById('active-session-box').style.display = 'flex';
+                document.getElementById('session-user-id').innerText = data.user.id;
+                document.getElementById('session-user-role').innerHTML = `${getIcon('userRound', 14)} ${data.user.role}`;
+
+                fetchProfile();
+            } catch (err) {
+            } finally {
+                setButtonLoading('btn-login-submit', 'btn-icon-login', false, 'keyRound');
+            }
+        }
+
+        async function simulateFailedLogin() {
+            const email = document.getElementById('login-email').value || 'demo.buyer@realestate.com';
+            showToast('Simulating 5 consecutive failed login attempts...', 'warning');
+            for (let i = 1; i <= 5; i++) {
+                try {
+                    await apiCall('/auth/login', 'POST', { email: email, password: 'WrongPassword123!' });
+                } catch (e) {}
+            }
+        }
+
+        async function handleRefreshToken() {
+            if (!currentRefreshToken) return showToast('No active refresh token', 'warning');
+            try {
+                const data = await apiCall('/auth/refresh', 'POST', { refreshToken: currentRefreshToken });
+                currentAccessToken = data.accessToken;
+                currentRefreshToken = data.refreshToken;
+                showToast('Token refreshed & rotated successfully!');
+            } catch (err) {}
+        }
+
+        async function handleLogout() {
+            try {
+                await apiCall('/auth/logout', 'POST', { refreshToken: currentRefreshToken });
+                currentAccessToken = null;
+                currentRefreshToken = null;
+                document.getElementById('active-session-box').style.display = 'none';
+                showToast('Logged out successfully.');
+            } catch (err) {}
+        }
+
+        // Profile Handlers
+        async function fetchProfile() {
+            if (!currentAccessToken) return showToast('Please log in first', 'warning');
+            try {
+                const data = await apiCall('/users/me', 'GET', null, true);
+                document.getElementById('prof-firstName').value = data.firstName;
+                document.getElementById('prof-lastName').value = data.lastName;
+                document.getElementById('prof-phoneNumber').value = data.phoneNumber || '';
+                document.getElementById('prof-organizationName').value = data.organizationName || '';
+            } catch (err) {}
+        }
+
+        async function handleUpdateProfile(e) {
+            e.preventDefault();
+            setButtonLoading('btn-profile-submit', 'btn-icon-save', true);
+
+            const body = {
+                firstName: document.getElementById('prof-firstName').value,
+                lastName: document.getElementById('prof-lastName').value,
+                phoneNumber: document.getElementById('prof-phoneNumber').value,
+                organizationName: document.getElementById('prof-organizationName').value
+            };
+
+            try {
+                await apiCall('/users/me', 'PUT', body, true);
+                showToast('Profile updated successfully!');
+            } catch (err) {
+            } finally {
+                setButtonLoading('btn-profile-submit', 'btn-icon-save', false, 'save');
+            }
+        }
+
+        // Password Handlers
+        async function handleChangePassword(e) {
+            e.preventDefault();
+            setButtonLoading('btn-chgpass-submit', 'btn-icon-chgpass', true);
+
+            const body = {
+                currentPassword: document.getElementById('chg-currentPassword').value,
+                newPassword: document.getElementById('chg-newPassword').value,
+                confirmNewPassword: document.getElementById('chg-confirmNewPassword').value
+            };
+
+            try {
+                const data = await apiCall('/auth/change-password', 'POST', body, true);
+                showToast(data.message);
+            } catch (err) {
+            } finally {
+                setButtonLoading('btn-chgpass-submit', 'btn-icon-chgpass', false, 'lockKeyhole');
+            }
+        }
+
+        async function handleForgotPassword() {
+            const email = document.getElementById('forgot-email').value;
+            if (!email) return showToast('Enter email address', 'warning');
+            try {
+                const data = await apiCall('/auth/forgot-password', 'POST', { email: email });
+                showToast(data.message);
+            } catch (err) {}
+        }
+
+        // Admin User Handlers
+        async function loadAdminUsers() {
+            setButtonLoading('btn-admin-submit', 'btn-icon-search', true);
+
+            const search = document.getElementById('admin-search').value;
+            const role = document.getElementById('admin-filter-role').value;
+            const status = document.getElementById('admin-filter-status').value;
+
+            let url = `/admin/users?page=0&size=10`;
+            if (search) url += `&search=${encodeURIComponent(search)}`;
+            if (role) url += `&role=${role}`;
+            if (status) url += `&status=${status}`;
+
+            try {
+                const data = await apiCall(url, 'GET', null, true);
+                const tbody = document.getElementById('admin-user-rows');
+                tbody.innerHTML = '';
+
+                if (!data.content || data.content.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">No users found.</td></tr>';
+                    return;
+                }
+
+                data.content.forEach(user => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>
+                            <div style="font-weight:600; display:flex; align-items:center; gap:6px;">
+                                ${getIcon('userRound', 16, 'var(--accent-blue)')} ${user.firstName} ${user.lastName}
+                            </div>
+                            <div style="font-size:12px; color:var(--text-secondary); padding-left:22px;">${user.email}</div>
+                        </td>
+                        <td><span class="badge-role">${getIcon('shieldCheck', 12)} ${user.role}</span></td>
+                        <td><span class="badge-status status-${user.status}">${user.status}</span></td>
+                        <td>
+                            <select onchange="updateUserStatus('${user.id}', this.value)" style="padding:4px 8px; font-size:12px;">
+                                <option value="" disabled selected>Change Status</option>
+                                <option value="ACTIVE">ACTIVE</option>
+                                <option value="SUSPENDED">SUSPENDED</option>
+                                <option value="LOCKED">LOCKED</option>
+                                <option value="INACTIVE">INACTIVE</option>
+                            </select>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (err) {
+            } finally {
+                setButtonLoading('btn-admin-submit', 'btn-icon-search', false, 'search');
+            }
+        }
+
+        async function updateUserStatus(userId, newStatus) {
+            try {
+                await apiCall(`/admin/users/${userId}/status`, 'PATCH', { status: newStatus }, true);
+                showToast(`User status updated to ${newStatus}`);
+                loadAdminUsers();
+            } catch (err) {}
+        }
+    </script>
+</body>
+</html>

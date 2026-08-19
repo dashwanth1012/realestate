@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  h2:
+    console:
+      enabled: true
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    database-platform: org.hibernate.dialect.H2Dialect
+
+app:
+  jwt:
+    secret: 9a2f8c4e6b1d3a5f7e9c2b4a6d8f1e3c5a7b9d2e4f6a8c0b2d4e6f8a0c2b4e6f
+    expiration-ms: 3600000
+    refresh-expiration-ms: 7200000
+  password-reset:
+    expiration-ms: 1800000
+  email-verification:
+    expiration-ms: 1800000
+  rate-limiting:
+    enabled: false
